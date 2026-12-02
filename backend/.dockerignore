@@ -1,0 +1,14 @@
+.env
+.model-config.json
+.voice-config.json
+.storage-config.json
+.pytest_cache/
+__pycache__/
+*.py[cod]
+data/
+docs/
+migrations/
+models/
+runtime/
+scripts/
+tests/

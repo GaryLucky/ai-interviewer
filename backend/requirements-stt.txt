@@ -1,0 +1,9 @@
+# Optional local speech-to-text with SenseVoiceSmall INT8.
+#
+# The first transcription downloads the official ~226 MB INT8 model into
+# backend/models/stt. PyAV decodes browser WebM/Opus recordings in-process, so
+# users do not need a separate ffmpeg executable.
+
+sherpa-onnx>=1.13,<2
+av>=13,<17
+numpy>=1.26

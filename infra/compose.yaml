@@ -1,0 +1,55 @@
+name: ai-interviewer
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      # Optional: reuse LLM, voice and interview settings from local
+      # development without baking credentials into the image.
+      - path: ../backend/.env
+        required: false
+    environment:
+      SESSION_STORAGE: postgres
+      DATABASE_URL: postgresql://${POSTGRES_USER:?set POSTGRES_USER in infra/.env}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env}@postgres:5432/${POSTGRES_DB:?set POSTGRES_DB in infra/.env}
+      MODEL_CONFIG_PATH: /app/data/model-config.json
+      VOICE_CONFIG_PATH: /app/data/voice-config.json
+      STORAGE_CONFIG_PATH: /app/data/storage-config.json
+      SQLITE_DATABASE_PATH: /app/data/ai-interviewer.sqlite3
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - backend_data:/app/data
+      - speech_models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+
+volumes:
+  postgres_data:
+  backend_data:
+  speech_models:

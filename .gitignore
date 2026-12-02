@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local backend config. Contains API keys — never commit.
+backend/.env
+# Written by the in-app model configuration form. Also holds a key.
+backend/.model-config.json
+# Written by the in-app voice configuration form. May hold an API key.
+backend/.voice-config.json
+backend/.storage-config.json
+# Default local SQLite database and WAL sidecars.
+backend/data/
+# Third-party speech runtime, its virtualenv and multi-GB voice models.
+backend/models/
+backend/runtime/
+
+# --- Node / Electron ---
+node_modules/
+dist/
+dist-electron/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# --- Infra ---
+infra/.env
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
