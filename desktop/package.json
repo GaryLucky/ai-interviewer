@@ -12,9 +12,52 @@
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:renderer": "tsc -p tsconfig.json --noEmit && vite build",
     "start": "npm run build && electron .",
+    "dist:backend": "node scripts/build-backend.mjs",
+    "package:win": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run dist:backend && npm run package:win",
+    "dist:mac": "npm run dist:backend && npm run package:mac",
+    "dist:all": "npm run dist:backend && npm run build && electron-builder --win --mac",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "author": "GaryLucky",
+  "build": {
+    "appId": "com.garylucky.mirror-interviewer",
+    "productName": "MIRROR",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/ai-interviewer-backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "MIRROR 需要使用麦克风录制你的模拟面试语音回答。"
+      }
+    }
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -29,6 +72,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.0",
     "electron": "^33.2.0",
+    "electron-builder": "^26.18.0",
     "jsdom": "^25.0.1",
     "typescript": "^5.7.2",
     "vite": "^5.4.11",

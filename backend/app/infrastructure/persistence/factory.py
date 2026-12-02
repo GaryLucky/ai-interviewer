@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 from app.core.storage_config import resolve_postgres_connection
 from app.infrastructure.persistence.sqlite import SQLiteStorage
 
@@ -12,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 def sqlite_path(settings: Settings) -> Path:
     path = Path(settings.sqlite_database_path).expanduser()
-    return path if path.is_absolute() else Path(__file__).resolve().parents[3] / path
+    return path if path.is_absolute() else backend_data_dir() / path
 
 
 def create_database(settings: Settings):

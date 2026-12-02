@@ -68,7 +68,6 @@
 | 待重启 | **实时连续语音对话** | 当前为「朗读 → 录音/转写确认 → 下一题」的轮流问答状态机，实时对话需重构为事件驱动流 |
 | 待重启 | **账号体系与多端同步** | 当前无用户系统，材料库与会话归属所连接的单个后端实例 |
 | 待重启 | **扫描件 PDF OCR** | 当前 PDF 采用 `fast` 文字层解析，暂不执行 OCR |
-| 待重启 | **桌面端安装包分发** | 尚未接入 `electron-builder` 打包流程 |
 | 待重启 | **后台异步任务 / 队列与缓存** | 尚未引入 Celery、消息队列或独立缓存层 |
 
 ---
@@ -182,6 +181,29 @@ LLM_API_KEY=sk-...
   未安装时会自动降级为打字作答；也可在 `.env` 中设置 `STT_PROVIDER=openai_compatible` 接入 whisper.cpp / Groq / OpenAI 等兼容转写服务。
 
 - **面试官朗读（TTS）**：默认使用本地 `MeloTTS`（首次使用自动下载模型到 `backend/models/tts`），可在「系统配置 → 语音模型」中切换为轻量 `Piper` 或系统语音，并调节语速（配置写入 `backend/.voice-config.json`）。
+
+### 5. 一键打包安装程序（内置后端，Windows `.exe` / macOS `.dmg`）
+
+桌面端已接入 `electron-builder` + PyInstaller，支持将 FastAPI 后端打成独立可执行目录并内嵌进桌面安装包，打开客户端时自动拉起本地后端并在退出时自动关闭（数据保存在系统用户目录的 `backend-data/` 下）：
+
+```bash
+# 先安装打包依赖（后端 Python 3.11 环境）
+pip install -r backend/requirements-build.txt
+
+# Windows 本机打前后端一体 .exe 安装包（产物在 desktop/release/）
+cd desktop
+npm run dist:win
+
+# macOS 本机打前后端一体 .dmg 安装包（需在 macOS 上执行）
+cd desktop
+npm run dist:mac
+```
+
+如需**一条命令同时产出 Windows `.exe` 和 macOS `.dmg`**，直接向 GitHub 推送版本标签即可触发 [.github/workflows/release-desktop.yml](.github/workflows/release-desktop.yml) 自动在 Windows 和 macOS 云端构建并发布到 Releases（也可在仓库 Actions 页面手动触发）：
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
+```
 
 ---
 

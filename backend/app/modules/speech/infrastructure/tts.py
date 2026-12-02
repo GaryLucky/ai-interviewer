@@ -14,6 +14,7 @@ from pathlib import Path
 import httpx
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 
 __all__ = [
     "BrowserTTS",
@@ -86,8 +87,7 @@ class MeloTTS:
     name = "melo"
 
     def __init__(self, settings: Settings) -> None:
-        # app/modules/speech/infrastructure/tts.py -> backend/
-        backend_root = Path(__file__).resolve().parents[4]
+        backend_root = backend_data_dir()
         configured = Path(settings.tts_model_path) if settings.tts_model_path else None
         if configured and not configured.is_absolute():
             configured = (backend_root / configured).resolve()
@@ -234,8 +234,7 @@ class PiperTTS:
     name = "piper"
 
     def __init__(self, settings: Settings) -> None:
-        # app/modules/speech/infrastructure/tts.py -> backend/
-        backend_root = Path(__file__).resolve().parents[4]
+        backend_root = backend_data_dir()
         configured = Path(settings.tts_model_path) if settings.tts_model_path else None
         self.model_path = configured or backend_root / "models" / "tts" / f"{_VOICE_NAME}.onnx"
         if not self.model_path.is_absolute():

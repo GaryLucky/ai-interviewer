@@ -17,6 +17,10 @@ backend/.voice-config.json
 backend/.storage-config.json
 # Default local SQLite database and WAL sidecars.
 backend/data/
+# Packaged backend build artifacts.
+backend/build/
+backend/dist/
+backend/*.spec
 # Third-party speech runtime, its virtualenv and multi-GB voice models.
 backend/models/
 backend/runtime/
@@ -25,6 +29,7 @@ backend/runtime/
 node_modules/
 dist/
 dist-electron/
+desktop/release/
 *.tsbuildinfo
 npm-debug.log*
 yarn-error.log*

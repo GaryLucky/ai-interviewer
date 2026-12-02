@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 
 __all__ = [
     "VOICE_OVERLAY_FIELDS",
@@ -28,12 +29,9 @@ VOICE_OVERLAY_FIELDS: tuple[str, ...] = (
     "tts_speed",
 )
 
-_DEFAULT_DIR = Path(__file__).resolve().parents[2]
-
-
 def voice_config_file_path(settings: Settings | None = None) -> Path:
     configured = settings.voice_config_path if settings is not None else ""
-    return Path(configured).expanduser() if configured else _DEFAULT_DIR / VOICE_CONFIG_FILENAME
+    return Path(configured).expanduser() if configured else backend_data_dir() / VOICE_CONFIG_FILENAME
 
 
 def read_voice_overrides(path: Path | None = None) -> dict[str, Any]:

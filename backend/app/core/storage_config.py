@@ -10,10 +10,10 @@ from typing import Any
 from urllib.parse import quote, urlsplit
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 
 CONFIG_FILENAME = ".storage-config.json"
 OVERLAY_FIELDS = ("session_storage", "database_url", "sqlite_database_path")
-_DEFAULT_DIR = Path(__file__).resolve().parents[2]
 _REPOSITORY_DIR = Path(__file__).resolve().parents[3]
 
 
@@ -91,7 +91,7 @@ def resolve_postgres_connection(settings: Settings) -> ResolvedPostgresConnectio
 
 def storage_config_file_path(settings: Settings | None = None) -> Path:
     configured = settings.storage_config_path if settings is not None else ""
-    return Path(configured).expanduser() if configured else _DEFAULT_DIR / CONFIG_FILENAME
+    return Path(configured).expanduser() if configured else backend_data_dir() / CONFIG_FILENAME
 
 
 def read_storage_overrides(path: Path) -> dict[str, Any]:

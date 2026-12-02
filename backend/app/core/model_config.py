@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 
 __all__ = [
     "CONFIG_FILENAME",
@@ -57,16 +58,12 @@ OVERLAY_FIELDS: tuple[str, ...] = (
     "llm_default_effort",
 )
 
-#: ``backend/`` — two levels up from ``app/core/``.
-_DEFAULT_DIR = Path(__file__).resolve().parents[2]
-
-
 def config_file_path(settings: Settings | None = None) -> Path:
     """Resolve the config location, allowing an override for tests."""
     configured = settings.model_config_path if settings is not None else ""
     if configured:
         return Path(configured).expanduser()
-    return _DEFAULT_DIR / CONFIG_FILENAME
+    return backend_data_dir() / CONFIG_FILENAME
 
 
 def read_overrides(path: Path | None = None) -> dict[str, Any]:

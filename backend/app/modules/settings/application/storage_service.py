@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from app.core.config import Settings
+from app.core.paths import backend_data_dir
 from app.core.storage_config import (
     clear_storage_overrides,
     read_storage_overrides,
@@ -54,7 +55,7 @@ class StorageConfigService:
     def describe(self, repository: InterviewRepository) -> StorageConfigResponse:
         path = Path(self._settings.sqlite_database_path).expanduser()
         if not path.is_absolute():
-            path = Path(__file__).resolve().parents[4] / path
+            path = backend_data_dir() / path
         connection = resolve_postgres_connection(self._settings)
         overlay = read_storage_overrides(storage_config_file_path(self._settings))
         return StorageConfigResponse(

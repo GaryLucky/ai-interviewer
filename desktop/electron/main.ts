@@ -19,6 +19,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { startBundledBackend, stopBundledBackend } from './backendManager';
+
 const RENDERER_DIST = path.join(__dirname, '..', 'dist');
 const DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL ?? 'http://127.0.0.1:5173';
 
@@ -152,6 +154,7 @@ function registerWindowControls(): void {
 }
 
 void app.whenReady().then(() => {
+  void startBundledBackend();
   registerAppProtocol();
   grantMediaPermissions();
   registerWindowControls();
@@ -160,6 +163,14 @@ void app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
+});
+
+app.on('before-quit', () => {
+  stopBundledBackend();
+});
+
+app.on('will-quit', () => {
+  stopBundledBackend();
 });
 
 app.on('window-all-closed', () => {

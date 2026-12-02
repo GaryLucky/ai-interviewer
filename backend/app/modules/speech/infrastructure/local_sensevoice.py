@@ -18,6 +18,7 @@ import sherpa_onnx
 
 from app.core.config import Settings
 from app.core.exceptions import UpstreamError
+from app.core.paths import backend_data_dir
 from app.modules.speech.ports import STTUnavailableError, TranscriptionResult
 
 __all__ = ["LocalSenseVoiceSTT"]
@@ -54,8 +55,7 @@ class LocalSenseVoiceSTT:
     name = "sensevoice_small_int8"
 
     def __init__(self, settings: Settings) -> None:
-        # app/modules/speech/infrastructure/local_sensevoice.py -> backend/
-        backend_root = Path(__file__).resolve().parents[4]
+        backend_root = backend_data_dir()
         self.model_root = backend_root / "models" / "stt"
         configured = (
             Path(settings.sense_voice_model_path).expanduser()

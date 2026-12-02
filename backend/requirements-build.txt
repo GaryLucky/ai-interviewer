@@ -1,0 +1,3 @@
+# Packaging-only dependency used to bundle the FastAPI backend into a
+# standalone directory for Electron desktop releases.
+pyinstaller>=6.10
